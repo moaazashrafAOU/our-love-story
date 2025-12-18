@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style_additions.css">
+</head>
+<body class="no-scroll">
+    <div class="loading-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="theme-switcher" id="themeSwitcher">
+        <button class="theme-btn light active" onclick="switchTheme('light')" title="فاتح"></button>
+        <button class="theme-btn dark" onclick="switchTheme('dark')" title="داكن"></button>
+        <button class="theme-btn romantic" onclick="switchTheme('romantic')" title="رومانسي"></button>
+        <button class="theme-btn elegant" onclick="switchTheme('elegant')" title="أنيق"></button>
+    </div>
+
+    <div class="love-reasons-book" id="loveReasonsBook">
+        <div class="book-container" onclick="openLoveReasonsModal()">
+            <div class="book-cover">📖</div>
+        </div>
+    </div>
+
+    <div class="love-reasons-modal" id="loveReasonsModal">
+        <div class="modal-backdrop" onclick="closeLoveReasonsModal()"></div>
+        <div class="reason-card" id="reasonCard">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h2>💝</h2>
+                    <p>اضغط لتعرف سبب جديد</p>
+                </div>
+                <div class="card-back">
+                    <div class="reason-number" id="reasonNumber">السبب #1</div>
+                    <div class="reason-text" id="reasonText"></div>
+                    <div class="reason-buttons">
+                        <button class="reason-btn" onclick="showNextReason()">💕 سبب تاني</button>
+                        <button class="reason-btn" onclick="closeLoveReasonsModal()">❤️ كفاية</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero" id="hero">
+        <h1 class="hero-title">Moaaz & Jojo</h1>
+        <p class="hero-subtitle">رحلتنا سوا</p>
+        <button class="start-btn" onclick="startStory()">ابدأ قصتنا ❤️</button>
+    </section>
+
+    <div class="timeline-container" id="timeline">
+        <div class="timeline-line" id="timelineLine"></div>
+
+        <!-- التاريخ 1: أول ديت -->
+        <div class="timeline-entry" data-music="assets/music/first-meeting.mp3">
+            <div class="timeline-date-wrapper">
+                <button class="timeline-date-btn" onclick="toggleTimeline(this)">8-10-2023</button>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-title-section">
+                    <h2 class="timeline-title">أول ديت ❤️</h2>
+                    <p class="timeline-description">
+                        كان اول مرة نشوف بعض كنت مكسوف اوي كنت مكسوف حتى اسلم عليكي لحد ما لقيتك سندتي عليا 
+                        اطمنت حسيت اني مبسوط حسيت اني اول مرة احس باحساس الحب اللي محستهوش غير معاكي اول ديت واول مرة اشوف القمر بتاعي كامل من قريب
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="voice-btn" onclick="playVoice(this, 'assets/voices/message-1.mp3')">
+                            🎤 اسمع رسالتي ليكي
+                        </button>
+                        <button class="music-play-btn" onclick="playTimelineMusic(this, 'assets/music/first-meeting.mp3')">
+                            اسمعي الاغنية اللي انا حطيتهالك
+                        </button>
+                    </div>
+                </div>
+
+                <div class="song-info">
+                    <h4> الأغنية المفضلة ليكي</h4>
+                    <p>دي من اكتر الاغاني اللي انتي بتحبيها علشان كده حطيتها</p>
+                </div>
+
+                <div class="carousel-grid-container">
+                    <div class="carousel-grid" data-carousel="0">
+                        <button class="grid-nav-btn prev" onclick="prevGridSlide(0)">‹</button>
+                        <button class="grid-nav-btn next" onclick="nextGridSlide(0)">›</button>
+
+                        <div class="grid-inner">
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-1/1.JPG" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-1/4.JPG" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-1/5.JPG" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-1/6.JPG" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <video data-src="assets/photos/date-1/2.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+                            <div class="grid-item">
+                                <video data-src="assets/photos/date-1/3.MP4" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+                        </div>
+
+                        <div class="grid-indicators" data-carousel-id="0"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التاريخ 2: عيد الحب -->
+        <div class="timeline-entry" data-music="assets/music/second.mp3">
+            <div class="timeline-date-wrapper">
+                <button class="timeline-date-btn" onclick="toggleTimeline(this)">12-12-2023</button>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-title-section">
+                    <h2 class="timeline-title">تاني ديت</h2>
+                    <p class="timeline-description">
+                       ده تاني يوم اشوفك فيه لا بصراحة تالت مرة اشوفك بس اول مرة اتخانقنا فيها وجيت اسكندرية 
+                       ونزلتك غصب وصالحتك 
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="voice-btn" onclick="playVoice(this, 'assets/voices/message-2.mp3')">
+                            🎤 اسمع رسالتي ليكي
+                        </button>
+                        <button class="music-play-btn" onclick="playTimelineMusic(this, 'assets/music/second.mp3')">
+                             اسمعي الاغنية اللي انا حطيتهالك
+                        </button>
+                    </div>
+                </div>
+
+                <div class="song-info">
+                    <h4>فاكر بتاع اليسا </h4>
+                    <p>ما سيبتني يوم امشي ودموعي مقدرتش ساعتها اسيبك زعلانة وجيتلك</p>
+                </div>
+
+                <div class="carousel-grid-container">
+                    <div class="carousel-grid" data-carousel="1">
+                        <button class="grid-nav-btn prev" onclick="prevGridSlide(1)">‹</button>
+                        <button class="grid-nav-btn next" onclick="nextGridSlide(1)">›</button>
+
+                        <div class="grid-inner">
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-2/1.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-2/2.jpg" alt="Memory">
+                            </div>
+                                                        <div class="grid-item">
+                                <img data-src="assets/photos/date-2/4.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-2/5.jpg" alt="Memory">
+                            </div>
+
+                            <div class="grid-item">
+                                <video data-src="assets/photos/date-2/3.mp4" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+                                                        <div class="grid-item">
+                                <video data-src="assets/photos/date-2/6.mp4" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+
+                        </div>
+
+                        <div class="grid-indicators" data-carousel-id="1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التاريخ 3: رحلة البحر -->
+        <div class="timeline-entry" data-music="assets/music/third.mp3">
+            <div class="timeline-date-wrapper">
+                <button class="timeline-date-btn" onclick="toggleTimeline(this)">25-12-2023</button>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-title-section">
+                    <h2 class="timeline-title">مش ديت</h2>
+                    <p class="timeline-description">
+                       هو ده مش ديت بس انا بحب صورك دي اوي بصراحة 
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="voice-btn" onclick="playVoice(this, 'assets/voices/message-3.mp3')">
+                            🎤 اسمع رسالتي ليكي
+                        </button>
+                        <button class="music-play-btn" onclick="playTimelineMusic(this, 'assets/music/third.mp3')">
+                            🎵 شغلي الأغنية
+                        </button>
+                    </div>
+                </div>
+
+                <div class="song-info">
+                    <h4>خليك معايا ....</h4>
+                    <p>ولا اي كلمة حب اتقالت حرفيا ... خليك معايا يا حبيبي</p>
+                </div>
+
+                <div class="carousel-grid-container">
+                    <div class="carousel-grid" data-carousel="2">
+                        <button class="grid-nav-btn prev" onclick="prevGridSlide(2)">‹</button>
+                        <button class="grid-nav-btn next" onclick="nextGridSlide(2)">›</button>
+
+                        <div class="grid-inner">
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-3/1.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-3/2.jpg" alt="Memory">
+                            </div>
+                                                                                    <div class="grid-item">
+                                <video data-src="assets/photos/date-3/3.mp4" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+
+                        </div>
+
+                        <div class="grid-indicators" data-carousel-id="2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التاريخ 4: عيد الميلاد -->
+        <div class="timeline-entry" data-music="assets/music/four.mp3">
+            <div class="timeline-date-wrapper">
+                <button class="timeline-date-btn" onclick="toggleTimeline(this)">6-1-2024</button>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-title-section">
+                    <h2 class="timeline-title">احسن ديت وبداية اللعنة</h2>
+                    <p class="timeline-description">
+                       كان نفسي الديت ده يعي وميحصلش وراه اللي حصل انا عارف ان اللي حصل ده غير شخصيتي في عينك بس هيفضل من احسن 
+                       الديتس اللي نزلتها في حيايت وليها معزة عندي شخصيا 
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="voice-btn" onclick="playVoice(this, 'assets/voices/message-4.mp3')">
+                            🎤 اسمع رسالتي ليكي
+                        </button>
+                        <button class="music-play-btn" onclick="playTimelineMusic(this, 'assets/music/four.mp3')">
+                            🎵 شغلي الأغنية
+                        </button>
+                    </div>
+                </div>
+
+                <div class="song-info">
+                    <h4>انغام</h4>
+                    <p>عارف طبعا انك بتعشقيها وفي يوم هنروحلها حفلة سوا </p>
+                </div>
+
+                <div class="carousel-grid-container">
+                    <div class="carousel-grid" data-carousel="3">
+                        <button class="grid-nav-btn prev" onclick="prevGridSlide(3)">‹</button>
+                        <button class="grid-nav-btn next" onclick="nextGridSlide(3)">›</button>
+
+                        <div class="grid-inner">
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-4/1.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-4/2.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-4/3.jpg" alt="Memory">
+                            </div>
+                                                                                     <div class="grid-item">
+                                <video data-src="assets/photos/date-4/2.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+                                                        <div class="grid-item">
+                                <img data-src="assets/photos/date-4/4.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-4/5.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <video data-src="assets/photos/date-4/1.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+                             <div class="grid-item">
+                                <video data-src="assets/photos/date-4/3.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+
+
+                        </div>
+
+                        <div class="grid-indicators" data-carousel-id="3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التاريخ 5: رحلة الجبل -->
+        <div class="timeline-entry" data-music="assets/music/five.mp3">
+            <div class="timeline-date-wrapper">
+                <button class="timeline-date-btn" onclick="toggleTimeline(this)">21-1-2024</button>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-title-section">
+                    <h2 class="timeline-title">ديت العودة لبيت الزوجية </h2>
+                    <p class="timeline-description">
+                       من احسن الديتش علشان كنت بصالحك فيها حني علينا بقا يا مزةةةةة
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="voice-btn" onclick="playVoice(this, 'assets/voices/message-5.mp3')">
+                            🎤 اسمع رسالتي ليكي
+                        </button>
+                        <button class="music-play-btn" onclick="playTimelineMusic(this, 'assets/music/five.mp3')">
+                            🎵 شغل الأغنية
+                        </button>
+                    </div>
+                </div>
+
+                <div class="song-info">
+                    <h4>اجمل هدية </h4>
+                    <p>حقيقي انتي اجمل هدية من ربنا ليا </p>
+                </div>
+
+                <div class="carousel-grid-container">
+                    <div class="carousel-grid" data-carousel="4">
+                        <button class="grid-nav-btn prev" onclick="prevGridSlide(4)">‹</button>
+                        <button class="grid-nav-btn next" onclick="nextGridSlide(4)">›</button>
+
+                        <div class="grid-inner">
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-5/1.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-5/2.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                                                                                                     <div class="grid-item">
+                                <video data-src="assets/photos/date-5/1.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-5/3.jpg" alt="Memory">
+                            </div>
+                                                        <div class="grid-item">
+                                <img data-src="assets/photos/date-5/4.jpg" alt="Memory">
+                            </div>
+
+                        </div>
+
+                        <div class="grid-indicators" data-carousel-id="4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التاريخ 6: الذكرى السنوية -->
+        <div class="timeline-entry" data-music="assets/music/six.mp3">
+            <div class="timeline-date-wrapper">
+                <button class="timeline-date-btn" onclick="toggleTimeline(this)">29-1-2024</button>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-title-section">
+                    <h2 class="timeline-title">ديت شتوي بامتياز </h2>
+                    <p class="timeline-description">
+                       كان ديت شتوي حلو اوي تحت المطر انا فاكر كل تفاصيله حرفيا 
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="voice-btn" onclick="playVoice(this, 'assets/voices/message-6.mp3')">
+                            🎤 اسمع رسالتي ليكي
+                        </button>
+                        <button class="music-play-btn" onclick="playTimelineMusic(this, 'assets/music/six.mp3')">
+                            🎵 شغل الأغنية
+                        </button>
+                    </div>
+                </div>
+
+                <div class="song-info">
+                    <h4>اواخر الشتا</h4>
+                    <p>علشان الفايبز كانت محتاجة الاغنية دي بجد</p>
+                </div>
+
+                <div class="carousel-grid-container">
+                    <div class="carousel-grid" data-carousel="5">
+                        <button class="grid-nav-btn prev" onclick="prevGridSlide(5)">‹</button>
+                        <button class="grid-nav-btn next" onclick="nextGridSlide(5)">›</button>
+
+                        <div class="grid-inner">
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-6/1.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-6/2.jpg" alt="Memory">
+                            </div>
+                                <div class="grid-item">
+                                <video data-src="assets/photos/date-6/1.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-6/3.jpg" alt="Memory">
+                            </div>
+                                                        <div class="grid-item">
+                                <img data-src="assets/photos/date-6/4.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-6/5.jpg" alt="Memory">
+                            </div>
+
+                        </div>
+
+                        <div class="grid-indicators" data-carousel-id="5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التاريخ 7: إجازة الصيف -->
+        <div class="timeline-entry" data-music="assets/music/seven.mp3">
+            <div class="timeline-date-wrapper">
+                <button class="timeline-date-btn" onclick="toggleTimeline(this)">15-2-2024</button>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-title-section">
+                    <h2 class="timeline-title">الفلانتين</h2>
+                    <p class="timeline-description">
+                       كان اول فلانتين لينا سوا ولول مرة اجيبلك وردة واول مرة اشوفك مبسوطة بوردة كده مكنتش متخيل اني بهدي وردة لوردة 
+                       الموضوع كان غريب عليا شويتين تلاتة
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="voice-btn" onclick="playVoice(this, 'assets/voices/message-7.mp3')">
+                            🎤 اسمع رسالتي ليكي
+                        </button>
+                        <button class="music-play-btn" onclick="playTimelineMusic(this, 'assets/music/seven.mp3')">
+                            🎵 شغل الأغنية
+                        </button>
+                    </div>
+                </div>
+
+                <div class="song-info">
+                    <h4>في اول الحكايات </h4>
+                    <p>حكايتي معاك بقالي زمان بجد </p>
+                </div>
+
+                <div class="carousel-grid-container">
+                    <div class="carousel-grid" data-carousel="6">
+                        <button class="grid-nav-btn prev" onclick="prevGridSlide(6)">‹</button>
+                        <button class="grid-nav-btn next" onclick="nextGridSlide(6)">›</button>
+
+                        <div class="grid-inner">
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-7/1.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-7/2.jpg" alt="Memory">
+                            </div>
+                             <div class="grid-item">
+                                <video data-src="assets/photos/date-7/1.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-7/3.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <video data-src="assets/photos/date-7/2.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-7/4.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-7/5.jpg" alt="Memory">
+                            </div>
+
+
+                        </div>
+
+                        <div class="grid-indicators" data-carousel-id="6"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التاريخ 8: الخطوبة -->
+        <div class="timeline-entry" data-music="assets/music/eight.mp3">
+            <div class="timeline-date-wrapper">
+                <button class="timeline-date-btn" onclick="toggleTimeline(this)">30-3-2024</button>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-title-section">
+                    <h2 class="timeline-title">عيد ميلاد قطتي </h2>
+                    <p class="timeline-description">
+                       كان احلى لحظة ف اليوم وانتي بتتفاجئي اننا هنحتفل سوا بعيد ميلادك اللي احتفلنا بيه احنا الاتنين سوا 
+                       كان احلى حاجه حصلت ف المنتزه اللي كان باسطني اكتر وانتي مبسوطة بركوب العجل زي الطفلة حرفيا بنتي بالظبط
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="voice-btn" onclick="playVoice(this, 'assets/voices/message-8.mp3')">
+                            🎤 اسمع رسالتي ليكي
+                        </button>
+                        <button class="music-play-btn" onclick="playTimelineMusic(this, 'assets/music/eigh.mp3')">
+                            🎵 شغل الأغنية
+                        </button>
+                    </div>
+                </div>
+
+                <div class="song-info">
+                    <h4>🎵في يوم زي النهاردة</h4>
+                    <p>اكيد مكنتش هرضى انك تسيبيني في يوم زي ده بجد ولا انكده عليكي </p>
+                </div>
+
+                <div class="carousel-grid-container">
+                    <div class="carousel-grid" data-carousel="7">
+                        <button class="grid-nav-btn prev" onclick="prevGridSlide(7)">‹</button>
+                        <button class="grid-nav-btn next" onclick="nextGridSlide(7)">›</button>
+
+                        <div class="grid-inner">
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-8/1.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <video data-src="assets/photos/date-8/1.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-8/2.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                            <video data-src="assets/photos/date-8/2.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-8/3.jpg" alt="Memory">
+                            </div>
+                        </div>
+
+                        <div class="grid-indicators" data-carousel-id="7"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التاريخ 9: حفلة الخطوبة -->
+        <div class="timeline-entry" data-music="assets/music/nine.mp3">
+            <div class="timeline-date-wrapper">
+                <button class="timeline-date-btn" onclick="toggleTimeline(this)">26-4-2024</button>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-title-section">
+                    <h2 class="timeline-title">ديت حفلة المنتزه</h2>
+                    <p class="timeline-description">
+                       الديت ده كلنا وشربنا ورقصنا ع الموسيقى وجرينا ورا بعض ولعبنا كتير واتصورنا اكتر
+                       كان بجد من احلى الديتس اللي نزلناها 
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="voice-btn" onclick="playVoice(this, 'assets/voices/message-9.mp3')">
+                            🎤 اسمع رسالتي ليكي
+                        </button>
+                        <button class="music-play-btn" onclick="playTimelineMusic(this, 'assets/music/nine.mp3')">
+                            🎵 شغل الأغنية
+                        </button>
+                    </div>
+                </div>
+
+                <div class="song-info">
+                    <h4>🎵مش هقولك على اسمها</h4>
+                    <p>اغنية تحفة كل ما اسمعها مش بتخيل غيرك</p>
+                </div>
+
+                <div class="carousel-grid-container">
+                    <div class="carousel-grid" data-carousel="8">
+                        <button class="grid-nav-btn prev" onclick="prevGridSlide(8)">‹</button>
+                        <button class="grid-nav-btn next" onclick="nextGridSlide(8)">›</button>
+
+                        <div class="grid-inner">
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-9/1.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-9/2.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-9/3.jpg" alt="Memory">
+                            </div>
+                                                        <div class="grid-item">
+                            <video data-src="assets/photos/date-9/1.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-9/4.jpg" alt="Memory">
+                            </div>
+                                                        <div class="grid-item">
+                            <video data-src="assets/photos/date-9/2.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-9/5.jpg" alt="Memory">
+                            </div>
+                             <div class="grid-item">
+                                <img data-src="assets/photos/date-9/6.jpg" alt="Memory">
+                            </div>
+
+
+                        </div>
+
+                        <div class="grid-indicators" data-carousel-id="8"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التاريخ 10: أول كريسماس -->
+        <div class="timeline-entry" data-music="assets/music/tenth.mp3">
+            <div class="timeline-date-wrapper">
+                <button class="timeline-date-btn" onclick="toggleTimeline(this)">17-7-2024</button>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-title-section">
+                    <h2 class="timeline-title">من الديتس الحلوة اوي</h2>
+                    <p class="timeline-description">
+                       كان ديت جربنا فيه مطعم جديد وانتي جيبتيلي هدية كنت مبسوط بيها اوي 
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="voice-btn" onclick="playVoice(this, 'assets/voices/message-10.mp3')">
+                            🎤 اسمع رسالتي ليكي
+                        </button>
+                        <button class="music-play-btn" onclick="playTimelineMusic(this, 'assets/music/ten.mp3')">
+                            🎵 شغل الأغنية
+                        </button>
+                    </div>
+                </div>
+
+                <div class="song-info">
+                    <h4>انت حبيبي عارف من امتا !</h4>
+                    <p>اغنية بجد بتقول اللي جوايا انت حبيبي عارف من امتا !!!!</p>
+                </div>
+
+                <div class="carousel-grid-container">
+                    <div class="carousel-grid" data-carousel="9">
+                        <button class="grid-nav-btn prev" onclick="prevGridSlide(9)">‹</button>
+                        <button class="grid-nav-btn next" onclick="nextGridSlide(9)">›</button>
+
+                        <div class="grid-inner">
+                           <div class="grid-item">
+                            <video data-src="assets/photos/date-10/1.MOV" controls muted playsinline preload="metadata">
+                                    المتصفح مش بيدعم تشغيل الفيديو
+                                </video>
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-10/1.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-10/2.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-10/3.jpg" alt="Memory">
+                            </div>
+                                                        <div class="grid-item">
+                                <img data-src="assets/photos/date-10/4.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-10/5.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-10/6.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-10/7.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-10/8.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-10/9.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-10/10.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-10/11.jpg" alt="Memory">
+                            </div>
+                            <div class="grid-item">
+                                <img data-src="assets/photos/date-10/12.jpg" alt="Memory">
+                            </div>
+
+                        </div>
+
+                        <div class="grid-indicators" data-carousel-id="9"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+<section class="final-message" id="finalMessage">
+    <button id="readMessageBtn">اقرأ الرسالة</button>
+
+    <div class="paper-container hidden">
+        <img src="assets/photos/11469007.png" alt="Paper" class="paper-bg">
+        <div class="paper-text" id="typedText"></div>
+    </div>
+</section>
+<script>
+const message = `
+بما انك وصلتي هنا يبقا انتي شوفتي كل اللي فوق ده وعجبك 
+يارب بجد يكون عجبك 
+انا عمال بجهز فيه من فترة علشان ارفعه وابعتهولك واعمل فيه ده كله 
+كل الأسباب اللي انا حطيتها في الموقع دي اقل حاجه ممكن تتكتب وتتقال بس بما ان السنة الجديدة داخلة علينا قولت اعتبر دي هدية بسيطة مني ليكي 
+وقبل السنة الجديدة ما تدخل عايز اقولك انا مبسوط اني داخلها معاكي انتي لاني مكنتش متخيل اني ممكن ادخلها من غيرك شكرا يا ريتاج شكرا يا حبيبتي على كل حاجه شكرا انك حبتيني شكرا انك سبتيني احبك من جديد 
+انا مبسوط اوي انك معايا بجد 
+انا بحبك حب مش طبيعي 
+انا بجد بحبك فوق الحب حب 
+انا بجد بعشقك وبعشق كل حاجه فيكي 
+انا اسف على كل حاجه 
+واوعدك السنة الجديدة هتكون سنة تحلفي بيها حياتك كلها 
+انا فخور بيكي 
+وهفضل سبورت ليكي طول ما انا بتنفس 
+انا بحبك ك بنتي وك صاحبتي وك حبيبتي وك مراتي 
+انا نفسي افضل اكتبلك لحد ما اموت 
+انا بحبك أوي بجد
+`;
+
+const btn = document.getElementById("readMessageBtn");
+const paper = document.querySelector(".paper-container");
+const textEl = document.getElementById("typedText");
+
+let index = 0;
+
+btn.addEventListener("click", () => {
+    btn.style.display = "none";
+    paper.classList.remove("hidden");
+
+    const typing = setInterval(() => {
+        textEl.textContent += message.charAt(index);
+        index++;
+        if (index >= message.length) {
+            clearInterval(typing);
+        }
+    }, 40); // كل ما الرقم أقل الكتابة أسرع
+});
+</script>
+
+    <script src="script.js"></script>
+</body>
+</html>

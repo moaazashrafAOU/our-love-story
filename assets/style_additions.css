@@ -1,0 +1,98 @@
+/* ============================================
+   إضافة هذه الستايلات في آخر ملف style.css
+   ============================================ */
+
+/* Action Buttons Container */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 640px) {
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+}
+
+/* Music Play Button */
+.music-play-btn {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-pink));
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 5px 15px rgba(212, 175, 135, 0.3);
+    font-weight: 500;
+}
+
+.music-play-btn:hover {
+    background: linear-gradient(135deg, var(--accent-pink), var(--accent-gold));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(212, 175, 135, 0.5);
+}
+
+.music-play-btn.playing {
+    animation: musicButtonPulse 1.5s infinite;
+    background: linear-gradient(135deg, #ff6b9d, #d4af87);
+}
+
+@keyframes musicButtonPulse {
+    0%, 100% {
+        box-shadow: 0 5px 15px rgba(212, 175, 135, 0.3);
+    }
+    50% {
+        box-shadow: 0 8px 25px rgba(212, 175, 135, 0.7);
+    }
+}
+
+/* Voice Button Update */
+.voice-btn {
+    background: var(--accent-gold);
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 5px 15px rgba(212, 175, 135, 0.3);
+    font-weight: 500;
+}
+
+.voice-btn:hover {
+    background: var(--accent-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.voice-btn.playing {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: scale(1); 
+    }
+    50% { 
+        transform: scale(1.05); 
+    }
+}
+
+/* إخفاء زرار الموسيقى القديم */
+.music-control {
+    display: none !important;
+}
